@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/*
+ * Self-hosted Inter font (via @fontsource/inter) — only the weights the
+ * app actually uses (400 body, 500 medium, 600 semibold, 700 bold/h1).
+ * Self-hosted rather than a Google Fonts <link> so the app has no
+ * runtime dependency on a third-party font CDN, consistent with how
+ * every other frontend dependency here is an installed npm package.
+ */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/*
+ * Sahan Salax design tokens (Tailwind v4 CSS-first theme).
+ * Every color/radius/font used across the app should come from here —
+ * no ad hoc hex values or one-off Tailwind color names in components.
+ */
+@theme {
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+  /* ---- Radius: slightly softer than Tailwind defaults for a modern feel ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* ---- Brand primary: pitch green ----
+     Used for primary actions, active/selected states, brand mark. */
+  --color-primary-50: #eefbf2;
+  --color-primary-100: #d6f5df;
+  --color-primary-200: #aeeac2;
+  --color-primary-300: #7bd99f;
+  --color-primary-400: #45c078;
+  --color-primary-500: #22a35c;
+  --color-primary-600: #128245; /* default brand/button color */
+  --color-primary-700: #0f6837; /* hover */
+  --color-primary-800: #0d4f2b; /* active/pressed */
+  --color-primary-900: #0a3b21;
+  --color-primary: var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-700);
+  --color-primary-active: var(--color-primary-800);
+
+  /* ---- Secondary: stadium navy ----
+     Supporting color for secondary actions and accents alongside primary green. */
+  --color-secondary-50: #eef2fa;
+  --color-secondary-100: #d6e0f3;
+  --color-secondary-200: #aec2e7;
+  --color-secondary-300: #82a0d8;
+  --color-secondary-400: #5a80c8;
+  --color-secondary-500: #3a63b0;
+  --color-secondary-600: #2c4f92;
+  --color-secondary-700: #223d73;
+  --color-secondary-800: #1a2e58;
+  --color-secondary-900: #131f3d;
+  --color-secondary: var(--color-secondary-600);
+  --color-secondary-hover: var(--color-secondary-700);
+  --color-secondary-active: var(--color-secondary-800);
+
+  /* ---- Neutrals: page/surface/text/border ---- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7f8fa;
+  --color-neutral-100: #eef0f3;
+  --color-neutral-200: #e2e5ea;
+  --color-neutral-300: #cbd0d8;
+  --color-neutral-400: #9aa1ac;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+
+  /* Semantic aliases for layout/text so components never reach for a raw
+     neutral shade directly. */
+  --color-background: var(--color-neutral-50); /* page background */
+  --color-surface: var(--color-neutral-0); /* card/header/footer background */
+  --color-foreground: var(--color-neutral-800); /* primary text */
+  --color-muted: var(--color-neutral-500); /* secondary text */
+  --color-border: var(--color-neutral-200); /* default border color */
+
+  /* ---- Status colors: success / warning / error / info ----
+     Each has a solid tone (icons, dots, solid badges) plus soft/border/text
+     tones for banners and soft badges. */
+  --color-success: #059669;
+  --color-success-soft: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-success-text: #065f46;
+
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-text: #92400e;
+
+  --color-error: #dc2626;
+  --color-error-soft: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-text: #991b1b;
+
+  --color-info: #2563eb;
+  --color-info-soft: #eff6ff;
+  --color-info-border: #bfdbfe;
+  --color-info-text: #1e40af;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Default heading hierarchy so semantic <h1>-<h4> tags look right even
+     without per-page utility classes. Pages can still override with
+     text-* utilities when a different size is intentional. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  h1 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Consistent, visible keyboard focus ring everywhere, so components only
+     need to opt out (never opt in). */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+  }
+}
